@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nikhil Doda — Cloud Solution Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F7F4EE;
+  --white:#FDFBF7;
+  --navy:#1A2D5A;
+  --navy2:#243470;
+  --gold:#B8882A;
+  --gold2:#D4A843;
+  --gold3:#F0C96B;
+  --teal:#1A7A8A;
+  --sage:#3A6B50;
+  --border:#E2D9C8;
+  --border2:#C8BBA0;
+  --text:#1E2A3A;
+  --body:#3D4D5E;
+  --muted:#7A8899;
+  --tag:#EEF0F8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 5rem;
+  background:rgba(247,244,238,0.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 32px rgba(26,45,90,0.08)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:1.3rem;color:var(--navy);letter-spacing:.02em;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--navy)!important;color:var(--white)!important;
+  padding:.5rem 1.4rem;border-radius:3px;letter-spacing:.08em!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--gold)!important;color:var(--white)!important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 440px;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 4rem 5rem 5rem;
+  background:var(--white);position:relative;
+}
+.hero-left::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--border),transparent);
+}
+.hero-right{
+  background:var(--navy);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 3rem 5rem;position:relative;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%,rgba(184,136,42,.12),transparent),
+    radial-gradient(ellipse 50% 60% at 20% 80%,rgba(26,122,138,.08),transparent);
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+/* eyebrow */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.6rem;
+  animation:fadeSlide .7s ease both;
+}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--gold)}
+
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:clamp(3.5rem,6vw,5.8rem);
+  line-height:1;letter-spacing:-.02em;color:var(--navy);
+  animation:fadeSlide .7s .1s ease both;
+}
+.hero-name .gold{color:var(--gold)}
+
+.hero-role{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:clamp(1rem,2vw,1.35rem);
+  color:var(--muted);margin-top:1.2rem;
+  border-left:3px solid var(--gold);padding-left:1rem;
+  animation:fadeSlide .7s .2s ease both;
+}
+
+.hero-desc{
+  font-size:.92rem;line-height:1.9;color:var(--body);
+  margin-top:1.8rem;max-width:500px;
+  animation:fadeSlide .7s .3s ease both;
+}
+
+.hero-cta{
+  display:flex;gap:1rem;margin-top:2.5rem;
+  animation:fadeSlide .7s .4s ease both;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.8rem;border-radius:3px;
+  font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:all .25s ease;
+}
+.btn-primary{background:var(--navy);color:var(--white);border:2px solid var(--navy)}
+.btn-primary:hover{background:var(--gold);border-color:var(--gold)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--border2)}
+.btn-outline:hover{border-color:var(--navy);background:rgba(26,45,90,.04)}
+
+/* right panel */
+.rp-label{
+  font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-bottom:2rem;position:relative;z-index:1;
+}
+.stats-list{display:flex;flex-direction:column;gap:0;position:relative;z-index:1;margin-bottom:2.5rem}
+.stat-row{
+  padding:1.4rem 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:1.2rem;
+}
+.stat-row:first-child{padding-top:0}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:700;font-size:2.6rem;color:var(--white);line-height:1;min-width:90px;
+}
+.stat-num em{color:var(--gold2);font-style:normal;font-size:1.6rem}
+.stat-txt{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.5}
+
+.avail-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  padding:.65rem 1.1rem;border-radius:3px;
+  font-size:.73rem;color:rgba(255,255,255,.55);
+  position:relative;z-index:1;
+}
+.pulse{width:7px;height:7px;background:#6BFFA0;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTIONS ── */
+section{padding:6rem 5rem}
+.sec-inner{max-width:1200px;margin:0 auto}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-size:.65rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.8rem;
+}
+.sec-eyebrow::before{content:'';width:18px;height:2px;background:var(--gold)}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:clamp(2rem,3.5vw,3rem);letter-spacing:-.02em;
+  color:var(--navy);line-height:1.1;
+}
+
+/* ── ABOUT ── */
+#about{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:5rem;margin-top:3rem;align-items:start}
+.about-body p{font-size:.92rem;line-height:1.95;color:var(--body);margin-bottom:1.1rem}
+.about-body p strong{color:var(--navy);font-weight:600}
+.value-stack{display:flex;flex-direction:column;gap:.85rem}
+.vcard{
+  border-left:3px solid var(--gold);background:var(--bg);
+  border-radius:0 6px 6px 0;padding:1.2rem 1.4rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.vcard:hover{transform:translateX(4px);box-shadow:4px 0 20px rgba(26,45,90,.07)}
+.vcard h4{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;
+  color:var(--navy);margin-bottom:.3rem;
+}
+.vcard p{font-size:.78rem;color:var(--muted);line-height:1.6}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:3rem}
+.skill-card{
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:1.6rem;transition:box-shadow .25s,transform .25s;
+}
+.skill-card:hover{box-shadow:0 8px 32px rgba(26,45,90,.09);transform:translateY(-3px)}
+.skill-card-hd{
+  display:flex;align-items:center;gap:.8rem;
+  margin-bottom:1.1rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);
+}
+.skill-icon{
+  width:34px;height:34px;border-radius:7px;background:var(--tag);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;
+}
+.skill-card-hd h4{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.pill{
+  background:var(--tag);color:var(--navy2);
+  padding:.28rem .72rem;border-radius:20px;font-size:.7rem;font-weight:500;
+  border:1px solid transparent;transition:all .2s;cursor:default;
+}
+.pill:hover{background:var(--navy);color:var(--white)}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.timeline{margin-top:3.5rem;max-width:900px}
+.exp-item{display:grid;grid-template-columns:160px 1fr;gap:0;position:relative;margin-bottom:0}
+.exp-item:not(:last-child) .exp-right{padding-bottom:3rem}
+.exp-item:not(:last-child) .exp-right::before{
+  content:'';position:absolute;left:160px;top:8px;bottom:0;
+  width:1px;background:linear-gradient(to bottom,var(--gold),var(--border));
+  margin-left:-.5px;
+}
+.exp-left{padding-right:2rem;padding-top:2px;text-align:right;position:relative}
+.exp-left::after{
+  content:'';position:absolute;right:-7px;top:7px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--white);border:2.5px solid var(--gold);
+  box-shadow:0 0 0 3px rgba(184,136,42,.12);z-index:2;
+}
+.exp-date{display:block;font-size:.68rem;font-weight:600;color:var(--gold);letter-spacing:.06em;margin-bottom:.25rem}
+.exp-co{font-size:.75rem;font-weight:600;color:var(--body)}
+.exp-right{padding-left:2.5rem;position:relative}
+.exp-role{
+  font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;
+  color:var(--navy);margin-bottom:.7rem;
+}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-bullets li{font-size:.855rem;line-height:1.75;color:var(--body);padding-left:1rem;position:relative}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.65rem;top:.28rem}
+.imp{
+  display:inline-flex;background:#EEF7F1;border:1px solid #B8DFC6;
+  color:var(--sage);padding:.1rem .5rem;border-radius:3px;
+  font-size:.68rem;font-weight:700;margin-left:.3rem;
+}
+
+/* ── CERTIFICATIONS ── */
+#certifications{background:var(--bg)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-top:3rem}
+.cert-card{
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:1.8rem;display:flex;align-items:flex-start;gap:1.2rem;
+  transition:box-shadow .25s,transform .25s;
+}
+.cert-card:hover{box-shadow:0 8px 28px rgba(26,45,90,.1);transform:translateY(-3px)}
+.cert-badge{
+  width:46px;height:46px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.cb-gcp{background:#FFF8E6}.cb-aws{background:#FFF2EB}.cb-dbx{background:#FFECEC}
+.cert-card h4{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:700;
+  color:var(--navy);margin-bottom:.3rem;
+}
+.cert-card p{font-size:.75rem;color:var(--muted);line-height:1.5}
+.cert-tick{
+  display:inline-flex;align-items:center;gap:.3rem;margin-top:.55rem;
+  font-size:.65rem;font-weight:700;color:var(--sage);letter-spacing:.04em;
+}
+.cert-tick::before{
+  content:'✓';width:14px;height:14px;background:var(--sage);color:#fff;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.55rem;
+}
+
+/* ── ACHIEVEMENTS ── */
+#achievements{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-top:3rem}
+.ach-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;
+  padding:1.8rem;position:relative;overflow:hidden;
+  transition:box-shadow .25s,transform .25s;
+}
+.ach-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+}
+.ach-card:hover{box-shadow:0 8px 28px rgba(26,45,90,.09);transform:translateY(-3px)}
+.ach-num{
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;
+  color:var(--gold);line-height:1;margin-bottom:.5rem;
+}
+.ach-card p{font-size:.82rem;line-height:1.65;color:var(--body)}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg)}
+.edu-card{
+  display:flex;justify-content:space-between;align-items:center;gap:2rem;
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:2.2rem 2.6rem;max-width:720px;margin-top:3rem;
+  transition:box-shadow .25s;
+}
+.edu-card:hover{box-shadow:0 8px 28px rgba(26,45,90,.08)}
+.edu-icon{font-size:2.2rem;flex-shrink:0}
+.edu-deg{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.edu-school{font-size:.82rem;color:var(--body);margin-bottom:.2rem}
+.edu-yr{font-size:.72rem;color:var(--gold);font-weight:600;letter-spacing:.05em}
+.edu-badge{
+  background:var(--navy);color:var(--white);
+  padding:.65rem 1.3rem;border-radius:4px;
+  font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;flex-shrink:0;
+}
+
+/* ── CONTACT ── */
+#contact{background:var(--navy);padding:7rem 5rem;position:relative;overflow:hidden}
+#contact::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 70% at 90% 10%,rgba(184,136,42,.1),transparent),
+    radial-gradient(ellipse 40% 60% at 10% 90%,rgba(26,122,138,.07),transparent);
+}
+.contact-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.contact-inner{
+  max-width:1000px;margin:0 auto;position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.contact-left .sec-eyebrow{color:var(--gold2)}
+.contact-left .sec-eyebrow::before{background:var(--gold2)}
+.contact-left .sec-title{color:var(--white)}
+.contact-sub{font-size:.88rem;line-height:1.85;color:rgba(255,255,255,.5);margin-top:1rem}
+.contact-items{display:flex;flex-direction:column;gap:.9rem}
+.c-item{
+  display:flex;align-items:center;gap:1rem;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:6px;padding:.95rem 1.3rem;text-decoration:none;
+  transition:all .22s;
+}
+.c-item:hover{background:rgba(255,255,255,.1);border-color:var(--gold);transform:translateX(5px)}
+.c-icon{
+  width:36px;height:36px;background:rgba(184,136,42,.15);
+  border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;flex-shrink:0;
+}
+.c-item span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.1rem}
+.c-item strong{font-size:.83rem;font-weight:400;color:rgba(255,255,255,.82)}
+
+/* ── FOOTER ── */
+footer{
+  background:#111E3A;text-align:center;
+  padding:1.8rem;font-size:.7rem;color:rgba(255,255,255,.25);letter-spacing:.08em;
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-20px);transition:opacity .7s ease,transform .7s ease}
+.reveal-l.visible{opacity:1;transform:translateX(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-right{display:none}
+  .hero-left{padding:7rem 1.5rem 4rem}
+  .about-grid,.contact-inner{grid-template-columns:1fr;gap:2.5rem}
+  .exp-item{grid-template-columns:1fr}
+  .exp-left{text-align:left;padding-right:0;padding-bottom:.4rem}
+  .exp-left::after{display:none}
+  .exp-right{padding-left:.5rem}
+  .exp-item:not(:last-child) .exp-right::before{display:none}
+  .edu-card{flex-direction:column;align-items:flex-start}
+  #contact{padding:5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Nikhil <span>Doda</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="eyebrow">Cloud Solution Architect · Gurgaon, India</div>
+    <h1 class="hero-name">Nikhil<br><span class="gold">Doda</span></h1>
+    <p class="hero-role">Data Engineering Expert · AWS · GCP · Databricks · Azure</p>
+    <p class="hero-desc">
+      10+ years architecting cloud-native data platforms for BFSI, insurance,
+      and enterprise clients. I turn complex data challenges into governed,
+      scalable systems that drive real decisions — not just dashboards.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get In Touch →</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-dots"></div>
+    <p class="rp-label">Career Highlights</p>
+    <div class="stats-list">
+      <div class="stat-row">
+        <div class="stat-num">10<em>+</em></div>
+        <div class="stat-txt">Years designing enterprise<br>cloud & data platforms</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">35<em>%</em></div>
+        <div class="stat-txt">Reduction in manual reporting<br>via unified data lake</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">25<em>%</em></div>
+        <div class="stat-txt">Infrastructure cost savings<br>through FinOps strategies</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-num">40<em>%</em></div>
+        <div class="stat-txt">Faster project onboarding<br>via reusable frameworks</div>
+      </div>
+    </div>
+    <div class="avail-badge">
+      <div class="pulse"></div>
+      Open to Senior Opportunities
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">About Me</div>
+    <h2 class="sec-title">Bridging Data Complexity<br>with Business Strategy</h2>
+    <div class="about-grid reveal">
+      <div class="about-body">
+        <p>I'm a <strong>Cloud Solution Architect</strong> with over a decade of hands-on experience across AWS, GCP, Databricks, and growing exposure to Azure — designing data platforms that are technically robust, business-aligned, and built for scale.</p>
+        <p>My career spans the full spectrum of enterprise data work: architecting Data Lakehouses and Medallion pipelines, defining governance frameworks with Databricks Unity Catalog, building ETL/ELT engines with PySpark and Airflow, and leading data modernization roadmaps that replace 10+ legacy systems in a single initiative.</p>
+        <p>Currently at <strong>EXL Service</strong>, I lead cloud architecture for a major insurance client — delivering measurable outcomes including a 35% cut in manual reporting, 25% infrastructure cost savings, and 40% faster project onboarding. I also actively explore <strong>AI Agents and Agentic Data Pipelines</strong> — applying LLM-orchestrated workflows to intelligent data validation and self-healing ETL.</p>
+        <p>I bring a rare combination of deep technical execution and stakeholder-level communication — translating complex roadmaps into business outcomes that both engineers and executives can rally around.</p>
+      </div>
+      <div class="value-stack">
+        <div class="vcard">
+          <h4>☁️ Cloud Architecture</h4>
+          <p>AWS & GCP data platform design — S3, Glue, Redshift, Lambda, BigQuery, Dataflow — plus Azure exposure. Built for reliability and cost efficiency.</p>
+        </div>
+        <div class="vcard">
+          <h4>⚙️ Data Engineering</h4>
+          <p>Enterprise-scale ETL/ELT pipelines using PySpark, Airflow, Apache Beam, and Databricks Delta Lake. Batch and streaming at scale.</p>
+        </div>
+        <div class="vcard">
+          <h4>🏛️ Governance & Compliance</h4>
+          <p>Data governance frameworks, Unity Catalog, metadata management, data lineage, and audit-ready architectures for BFSI regulatory requirements.</p>
+        </div>
+        <div class="vcard">
+          <h4>🤖 AI-Ready Infrastructure</h4>
+          <p>Building data platforms ready for AI/ML workloads. Exploring agentic pipelines, LLM-orchestrated automation, and Microsoft Fabric integration.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Technical Skills</div>
+    <h2 class="sec-title">Tools & Technologies</h2>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-card-hd">
+          <div class="skill-icon">☁️</div>
+          <h4>Cloud Platforms</h4>
+        </div>
+        <div class="pills">
+          <span class="pill">AWS Glue</span><span class="pill">AWS Lambda</span>
+          <span class="pill">Step Functions</span><span class="pill">Amazon S3</span>
+          <span class="pill">Redshift</span><span class="pill">DynamoDB</span>
+          <span class="pill">RDS</span><span class="pill">CloudWatch</span>
+          <span class="pill">BigQuery</span><span class="pill">GCP Dataflow</span>
+          <span class="pill">Cloud Composer</span><span class="pill">Azure Data Factory</span>
+          <span class="pill">Azure Synapse</span><span class="pill">MS Fabric</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-hd">
+          <div class="skill-icon">🔧</div>
+          <h4>Data Engineering</h4>
+        </div>
+        <div class="pills">
+          <span class="pill">Databricks</span><span class="pill">Apache Airflow</span>
+          <span class="pill">Apache Beam</span><span class="pill">PySpark</span>
+          <span class="pill">Delta Lake</span><span class="pill">ETL / ELT</span>
+          <span class="pill">Data Lakehouse</span><span class="pill">Medallion Architecture</span>
+          <span class="pill">Streaming Pipelines</span><span class="pill">Batch Processing</span>
+          <span class="pill">Unity Catalog</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-hd">
+          <div class="skill-icon">🤖</div>
+          <h4>AI & Emerging Tech</h4>
+        </div>
+        <div class="pills">
+          <span class="pill">AI Agents</span><span class="pill">Agentic Pipelines</span>
+          <span class="pill">LLM Orchestration</span><span class="pill">MS Fabric Lakehouse</span>
+          <span class="pill">Intelligent Automation</span><span class="pill">Self-Healing ETL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-hd">
+          <div class="skill-icon">🏗️</div>
+          <h4>Infra & DevOps</h4>
+        </div>
+        <div class="pills">
+          <span class="pill">CloudFormation</span><span class="pill">IAM</span>
+          <span class="pill">VPC Design</span><span class="pill">CI/CD</span>
+          <span class="pill">Git</span><span class="pill">IaC</span>
+          <span class="pill">FinOps</span><span class="pill">Python</span>
+          <span class="pill">PySpark</span><span class="pill">SQL</span><span class="pill">Bash</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Work History</div>
+    <h2 class="sec-title">Professional Experience</h2>
+    <div class="timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <span class="exp-date">Oct 2024 – Present</span>
+          <div class="exp-co">EXL Service</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Cloud Solution Architect</div>
+          <ul class="exp-bullets">
+            <li>Architected a cloud-native Data Lakehouse on <strong>AWS (S3, Glue, Lambda, Redshift)</strong> and <strong>Databricks</strong> for a large insurance client — enabling advanced analytics, automated underwriting decisions, and faster claims processing across terabytes of structured and semi-structured data.</li>
+            <li>Designed and executed full data modernization roadmap, migrating 10+ legacy systems into a centrally governed data lake. <span class="imp">↓35% manual reporting</span></li>
+            <li>Defined enterprise-grade <strong>data governance, quality, and metadata frameworks</strong> using Databricks Unity Catalog — ensuring regulatory compliance and audit readiness.</li>
+            <li>Introduced reusable architecture standards, IaC templates, and onboarding playbooks across all project teams. <span class="imp">↓40% onboarding time</span></li>
+            <li>Led cloud <strong>FinOps / cost optimization</strong> — right-sizing, auto-scaling, and S3 intelligent tiering. <span class="imp">↓25% infrastructure costs</span></li>
+            <li>Partnered with C-suite stakeholders to align platform architecture with strategic goals — enabling self-service analytics across underwriting, actuarial, and operations.</li>
+            <li>Exploring <strong>AI Agents and LLM-orchestrated agentic pipelines</strong> for intelligent data validation, anomaly detection, and self-healing ETL workflows.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <span class="exp-date">Dec 2021 – Sep 2024</span>
+          <div class="exp-co">EXL Service</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Senior Consultant — Data Engineering</div>
+          <ul class="exp-bullets">
+            <li>Designed and deployed batch & streaming ETL pipelines using <strong>AWS Glue, Lambda, Step Functions</strong>. <span class="imp">↓30% processing time</span></li>
+            <li>Built complex <strong>Apache Airflow DAGs</strong> for multi-step workflow orchestration — improving pipeline reliability. <span class="imp">↓40% manual interventions</span></li>
+            <li>Automated AWS infrastructure provisioning end-to-end using <strong>CloudFormation (IaC)</strong> — setup time from days to under 2 hours.</li>
+            <li>Developed <strong>PySpark ETL pipelines</strong> on AWS Glue and Databricks for large-scale structured and semi-structured data from S3 into Redshift analytics tables.</li>
+            <li>Integrated <strong>DynamoDB</strong> for high-volume, low-latency transactional data into downstream analytics pipelines.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <span class="exp-date">Jul 2019 – Dec 2021</span>
+          <div class="exp-co">MediaAgility</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Sr. Associate Consultant — GCP Data Engineering</div>
+          <ul class="exp-bullets">
+            <li>Engineered scalable streaming and batch pipelines using <strong>GCP Dataflow (Apache Beam)</strong> and <strong>Cloud Composer (Airflow)</strong> for financial analytics clients.</li>
+            <li>Created reusable <strong>Dataflow templates</strong> and Airflow DAGs to automate end-to-end workflow management.</li>
+            <li>Built Google Apps Script automation tools integrated with G Suite. <span class="imp">↑25% operational efficiency</span></li>
+            <li>Advised clients on <strong>BigQuery architecture</strong> and query optimisation — redesigning partitioning and clustering to cut costs and improve BI performance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <span class="exp-date">Aug 2015 – Jul 2019</span>
+          <div class="exp-co">TCS</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">AWS Cloud Engineer</div>
+          <ul class="exp-bullets">
+            <li>Architected AWS infrastructure from scratch — VPC design, subnet segmentation, NAT gateways, route tables, and security group policies for enterprise production workloads.</li>
+            <li>Implemented <strong>IAM least-privilege security models</strong> and cross-account access policies across multi-account AWS environments.</li>
+            <li>Migrated legacy on-premises applications to AWS — designing cutover plans that minimised downtime.</li>
+            <li>Automated daily critical data backups to <strong>AWS S3</strong> with lifecycle policies and versioning.</li>
+            <li>Monitored cloud spend via <strong>CloudWatch and Cost Explorer</strong> — identifying and executing cost optimisation opportunities.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Impact & Results</div>
+    <h2 class="sec-title">Key Achievements</h2>
+    <div class="ach-grid reveal">
+      <div class="ach-card">
+        <div class="ach-num">35%</div>
+        <p>Reduction in manual reporting by architecting a unified governed data lake replacing 10+ legacy siloed systems at EXL Service.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">25%</div>
+        <p>Infrastructure cost savings via FinOps strategies — right-sizing, auto-scaling, and S3 intelligent tiering across insurance client environments.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">40%</div>
+        <p>Reduction in project onboarding time through reusable architecture standards, design templates, and IaC modules adopted across teams.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">30%</div>
+        <p>Reduction in ETL processing time by redesigning batch and streaming pipelines on AWS Glue and Step Functions.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">POC</div>
+        <p>Databricks POC approved for full production rollout — demonstrating end-to-end PySpark transformation on S3 with Airflow orchestration and Redshift integration.</p>
+      </div>
+      <div class="ach-card">
+        <div class="ach-num">10+</div>
+        <p>Legacy systems unified into a single governed data lake — improving data discoverability and enabling self-service analytics across the organisation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Credentials</div>
+    <h2 class="sec-title">Certifications</h2>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-badge cb-gcp">🟡</div>
+        <div>
+          <h4>Google Cloud Professional<br>Data Engineer</h4>
+          <p>Google Cloud Platform</p>
+          <div class="cert-tick">Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge cb-gcp">🟡</div>
+        <div>
+          <h4>Google Cloud Associate<br>Cloud Engineer</h4>
+          <p>Google Cloud Platform</p>
+          <div class="cert-tick">Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge cb-gcp">🟡</div>
+        <div>
+          <h4>Google Cloud Professional<br>Cloud Architect</h4>
+          <p>Google Cloud Platform</p>
+          <div class="cert-tick">Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge cb-aws">🟠</div>
+        <div>
+          <h4>AWS Certified Solutions<br>Architect — Associate</h4>
+          <p>Amazon Web Services</p>
+          <div class="cert-tick">Certified</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge cb-dbx">🔴</div>
+        <div>
+          <h4>Databricks Fundamentals<br>Accreditation</h4>
+          <p>Databricks Lakehouse Platform</p>
+          <div class="cert-tick">Certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-inner">
+    <div class="sec-eyebrow">Academic Background</div>
+    <h2 class="sec-title">Education</h2>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-deg">B.Tech — Electronics & Communications Engineering</div>
+        <div class="edu-school">Guru Nanak Dev University, Amritsar, India</div>
+        <div class="edu-yr">Graduated June 2015</div>
+      </div>
+      <div class="edu-badge">Engineering<br>Graduate</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-dots"></div>
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="sec-eyebrow">Let's Connect</div>
+      <h2 class="sec-title" style="color:var(--white)">Open to Senior<br>Opportunities</h2>
+      <p class="contact-sub">Looking for a Cloud Solution Architect to design your next data platform, lead a modernization initiative, or build AI-ready infrastructure? I'd love to talk. Available for senior roles in cloud architecture, data engineering, and solution design.</p>
+    </div>
+    <div class="contact-items reveal">
+      <a href="mailto:nikhildoda07@gmail.com" class="c-item">
+        <div class="c-icon">📧</div>
+        <div><span>Email</span><strong>nikhildoda07@gmail.com</strong></div>
+      </a>
+      <a href="tel:+919599074713" class="c-item">
+        <div class="c-icon">📱</div>
+        <div><span>Phone</span><strong>+91 95990 74713</strong></div>
+      </a>
+      <a href="https://linkedin.com/in/nikhil-doda" target="_blank" class="c-item">
+        <div class="c-icon">🔗</div>
+        <div><span>LinkedIn</span><strong>linkedin.com/in/nikhil-doda</strong></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Nikhil Doda · Cloud Solution Architect · Gurgaon, India · Built with purpose</p>
+</footer>
+
+<script>
+// Nav scroll shadow
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal,.reveal-l');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*90);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.07});
+reveals.forEach(el=>io.observe(el));
+
+// Active nav
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-links a:not(.nav-cta)');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-230)cur=s.id});
+  links.forEach(a=>{
+    const active=a.getAttribute('href')==='#'+cur;
+    a.style.color=active?'var(--navy)':'';
+    a.style.fontWeight=active?'600':'';
+    if(active)a.style.setProperty('--after-scale','1');
+  });
+});
+</script>
+</body>
+</html>
